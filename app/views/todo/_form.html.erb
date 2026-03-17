@@ -1,0 +1,35 @@
+<%= form_with model: @todo, class: "todo-form" do |form| %>
+  <% if @todo.errors.any? %>
+    <section class="error-box">
+      <h2><%= pluralize(@todo.errors.count, "error") %> blocked this todo from saving:</h2>
+
+      <ul>
+        <% @todo.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title %>
+    <%= form.text_field :title, placeholder: "Ship the login page" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description %>
+    <%= form.text_area :description, placeholder: "Add the remaining details for this task." %>
+  </div>
+
+  <div class="field checkbox">
+    <label>
+      <%= form.check_box :completed %>
+      Mark as completed
+    </label>
+  </div>
+
+  <div class="todo-actions">
+    <%= form.submit %>
+    <%= link_to "Back to todos", todos_path, class: "secondary-link" %>
+  </div>
+<% end %>

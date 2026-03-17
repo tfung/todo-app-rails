@@ -1,0 +1,29 @@
+<% content_for :title, @todo.title %>
+
+<main class="todo-page">
+  <header class="todo-header">
+    <h1><%= @todo.title %></h1>
+    <p>Todo details and current status.</p>
+  </header>
+
+  <section class="todo-detail">
+    <span class="todo-status <%= "complete" if @todo.completed? %>">
+      <%= @todo.completed? ? "Completed" : "Open" %>
+    </span>
+
+    <h2>Description</h2>
+    <div><%= simple_format(@todo.description) %></div>
+
+    <% if @todo.created_at.present? %>
+      <p class="todo-meta">
+        Created <%= @todo.created_at.strftime("%b %d, %Y") %>
+      </p>
+    <% end %>
+  </section>
+
+  <div class="todo-links">
+    <%= link_to "Edit", edit_todo_path(@todo) %>
+    <%= link_to "Back to todos", todos_path, class: "secondary-link" %>
+    <%= button_to "Delete", todo_path(@todo), method: :delete, form: { data: { turbo_confirm: "Delete this todo?" } } %>
+  </div>
+</main>

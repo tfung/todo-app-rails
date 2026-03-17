@@ -1,0 +1,38 @@
+<% content_for :title, "Todos" %>
+
+<main class="todo-page">
+  <header class="todo-header">
+    <h1>Todos</h1>
+    <p>A small list for keeping track of work that still needs attention.</p>
+  </header>
+
+  <div class="todo-actions">
+    <%= link_to "New todo", new_todo_path %>
+  </div>
+
+  <% if @todos.any? %>
+    <section class="todo-list">
+      <% @todos.each do |todo| %>
+        <article class="todo-card">
+          <span class="todo-status <%= "complete" if todo.completed? %>">
+            <%= todo.completed? ? "Completed" : "Open" %>
+          </span>
+
+          <h2><%= link_to todo.title, todo_path(todo) %></h2>
+          <p><%= truncate(todo.description, length: 180) %></p>
+
+          <div class="todo-links">
+            <%= link_to "View", todo_path(todo), class: "secondary-link" %>
+            <%= link_to "Edit", edit_todo_path(todo), class: "secondary-link" %>
+            <%= button_to "Delete", todo_path(todo), method: :delete, form: { data: { turbo_confirm: "Delete this todo?" } } %>
+          </div>
+        </article>
+      <% end %>
+    </section>
+  <% else %>
+    <section class="todo-empty">
+      <h2>No todos yet</h2>
+      <p>Create your first todo to start using the app.</p>
+    </section>
+  <% end %>
+</main>
